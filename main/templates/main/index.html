@@ -1,0 +1,74 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}
+        </div>
+    {% endif %}
+    <!-- Форма фильтрации -->
+    <form method="get" class="category-form">
+        <input type="text" id="searchInput" name="text" value="{{ search_text }}">
+        <button type="submit">Поиск</button>
+        <select name="category" class="category-select" onchange="this.form.submit()">
+            <option value="all">Все категории</option>
+            {% for category in categories %}
+                <option value="{{ category.slug }}" {% if category_select == category.slug %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+        <select name="sort" onchange="this.form.submit()">
+            <option value="">По умолчанию</option>
+            <option value="price_asc" {% if sort_selected == "price_asc" %}selected{% endif %}>От дешевых к дорогим</option>
+            <option value="price_desc" {% if sort_selected == "price_desc" %}selected{% endif %}>От дорогих к дешевым</option>
+        </select>
+        <input type="hidden" value={{ page.number }} name="page">
+    </form>
+
+    <!-- Список продуктов -->
+    <div class="products-grid">
+        {% for product in page %}
+            <div class="product-card">
+                <!-- Здесь можно добавить вывод изображения, если оно есть -->
+                <div style="padding: 20px;">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <p>Изображения нет</p>
+                    {% endif %}
+                    <h3>{{ product.name }}</h3>
+                    <p style="color: #ff6b6b; font-weight: bold; margin-top: 10px;">{{ product.price }} руб.</p>
+                    <a href="{% url 'product_detail' product.id product.slug %}">Подробнее</a>
+                    {% if product.id|stringformat:"s" in request.session.compare %}
+                        <p class="compare-selected">✓ В сравнении</p>
+                    {% else %}
+                        <form action="{% url 'add_to_compare' product.id %}" method="post" class="compare-form">
+                            {% csrf_token %}
+                            <button type="submit">Сравнить</button>
+                        </form>
+                    {% endif %}
+                    <form action="{% url 'add_cart' product.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit">
+                            В корзину
+                        </button>
+                    </form>
+                </div>
+            </div>
+        {% empty %}
+            <p>Товары не найдены.</p>
+        {% endfor %}
+        {% if page.has_other_pages %}
+            <nav>
+                {% if page.has_previous %}
+                    <a href="?{% if params %}{{ params }}&{% endif %}page={{ page.previous_page_number }}">Предыдущая</a>
+                {% endif %}
+                <span>{{ page.number }}</span>
+                {% if page.has_next %}
+                    <a href="?{% if params %}{{ params }}&{% endif %}page={{ page.next_page_number }}">Дальше</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </div>
+{% endblock %}

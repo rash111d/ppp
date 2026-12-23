@@ -1,0 +1,17 @@
+Лабораторная работа: PostgreSQL и аналитика продаж
+
+Проект использует реальные имена моделей: main.Category, main.Product, order.Order, order.OrderItem.
+Поля товара: name, price, description, category. Категория: name, slug.
+Связь Product.category имеет related_name="categories".
+Статусы заказа: new, completed, cancelled. Завершённый статус: completed.
+
+Заполнить после выполнения на своём компьютере:
+1) Количество записей SQLite: Category __, Product __, Order __, OrderItem __.
+2) Количество записей PostgreSQL: Category __, Product __, Order __, OrderItem __.
+3) Контрольный заказ A: 2 x Кабель ЛР (500) + 1 x Чехол ЛР (800) = 1800 ₽.
+4) Контрольный заказ Б: 3 x Кабель ЛР (500) = 1500 ₽; статус cancelled, в продажи не входит.
+5) SQL-замеры: Product без select_related __; с select_related __; Category без prefetch_related __; с prefetch_related __.
+6) Откат: цена до __; внутри atomic __; после rollback __.
+7) Вопрос: строки заказа A = 2; купленные единицы = 3; заказов = 1.
+
+Примечание: фактические числа и результаты нужно заполнить после запуска локальной PostgreSQL и контрольных проверок.

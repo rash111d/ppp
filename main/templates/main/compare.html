@@ -1,0 +1,60 @@
+{% extends "main/base.html" %}
+
+{% block title %}Сравнение товаров{% endblock %}
+
+{% block content %}
+<section class="compare-page">
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}
+        </div>
+    {% endif %}
+    <h1>Сравнение товаров</h1>
+    {% if products %}
+        <div class="compare-table-wrap">
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>Характеристика</th>
+                        {% for product in products %}
+                            <th>
+                                <div class="compare-product-heading">{{ product.name }}</div>
+                                <form action="{% url 'remove_from_compare' product.id %}" method="post">
+                                    {% csrf_token %}
+                                    <button type="submit" class="remove-compare">Убрать</button>
+                                </form>
+                            </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Название</th>
+                        {% for product in products %}<td>{{ product.name }}</td>{% endfor %}
+                    </tr>
+                    <tr>
+                        <th>Категория</th>
+                        {% for product in products %}<td>{{ product.category.get_name_display }}</td>{% endfor %}
+                    </tr>
+                    <tr>
+                        <th>Цена</th>
+                        {% for product in products %}<td class="compare-price">{{ product.price }} руб.</td>{% endfor %}
+                    </tr>
+                    <tr>
+                        <th>Описание</th>
+                        {% for product in products %}<td>{{ product.description|default:"Описание отсутствует"|linebreaksbr }}</td>{% endfor %}
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        {% if products|length == 1 %}
+            <p class="choose-second"><a href="{% url 'main' %}">Выбрать второй товар</a></p>
+        {% endif %}
+    {% else %}
+        <div class="compare-empty">
+            <p>Пока нечего сравнивать</p>
+            <a href="{% url 'main' %}">Перейти в каталог</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

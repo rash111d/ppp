@@ -1,0 +1,15 @@
+{% extends "main/base.html" %}
+
+
+{% block title %}Регистраиця{% endblock title %}
+
+{% block content %}
+    <h1>Регистрация</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit">Регистрация</button>
+    </form>
+    
+{% endblock content %}

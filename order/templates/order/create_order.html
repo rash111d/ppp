@@ -1,0 +1,13 @@
+{% extends "main/base.html" %}
+
+{% block title %}Оформление заказа{% endblock title %}
+
+{% block content %}
+    <form method='post'>
+        {% csrf_token %}
+        {{ form }}
+
+        <button type="submit">Оформить заказ</button>
+    </form>
+    <p>{{ error }}</p>
+{% endblock content %}
